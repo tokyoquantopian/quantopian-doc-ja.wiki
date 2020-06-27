@@ -40,19 +40,11 @@ git submodule add https://github.com/quantopian/research_public.git research_pub
 
 ```bash
 for x in `find notebooks/ -name "*.ipynb"`; do
-  jupyter nbconvert $x --to rst
+  jupyter nbconvert $x --to rst --output-dir=`dirname $x | sed "s/notebooks\//\.\.\/source_rst\//"`
 done
 ```
 
 ## 更新があった場合の手順
-
-生成したファイル(.rstなど)を削除
-
-```bash
-git clean -df .
-```
-
-pull
 
 ```bash
 git pull origin master
